@@ -1,0 +1,249 @@
+/* ─────────────────────────────────────────
+   CSS Variables — change colors in one place
+───────────────────────────────────────── */
+:root {
+  --bg: rgb(250, 247, 243);
+  --text-dark: #4a362f;
+  --text-mid: #6b4f45;
+  --accent: #c9816a;
+  --accent-hover: #b36b54;
+  --border: #e8d5cc;
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Jost", sans-serif;
+}
+
+/* ─────────────────────────────────────────
+   Google Fonts import
+───────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap");
+
+/* ─────────────────────────────────────────
+   Base Nav
+───────────────────────────────────────── */
+.nav {
+  width: 100%;
+  display: flex;
+  align-items: center;            /* vertically center all children */
+  justify-content: space-between;
+  padding: 1rem 2rem;             /* controls spacing on left & right */
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-body);
+  position: relative;
+}
+
+/* ─────────────────────────────────────────
+   Logo
+───────────────────────────────────────── */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ─────────────────────────────────────────
+   Desktop Nav Links
+───────────────────────────────────────── */
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks li a {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-decoration: none;          /* correct: on anchor, not on ul */
+  font-weight: 400;
+  color: var(--text-mid);
+  transition: color 0.2s ease;
+}
+
+.navLinks li a:hover {
+  color: var(--accent);
+}
+
+/* ─────────────────────────────────────────
+   Desktop Buttons
+───────────────────────────────────────── */
+.navBtns {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.navBtns button {
+  border-radius: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;                /* always add to buttons */
+  transition: all 0.2s ease;
+}
+
+.login {
+  color: var(--accent);
+  background-color: white;
+  border: 1px solid var(--accent);
+}
+
+.login:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.register {
+  border: none;
+  color: white;
+  background-color: var(--accent);
+}
+
+.register:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ─────────────────────────────────────────
+   Hamburger Button (hidden on desktop)
+───────────────────────────────────────── */
+.hamburger {
+  display: none;                  /* hidden on desktop */
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate 3 bars → X when .open is added */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ─────────────────────────────────────────
+   Mobile Drawer (hidden on desktop)
+───────────────────────────────────────── */
+.mobileMenu {
+  display: none;                  /* hidden on desktop */
+}
+
+/* ─────────────────────────────────────────
+   TABLET & MOBILE — 768px and below
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav {
+    flex-wrap: wrap;              /* allows drawer to go on next line */
+    padding: 1rem 1.25rem;
+  }
+
+  /* Hide desktop elements */
+  .navLinks,
+  .navBtns {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobile drawer — collapsed by default */
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    max-height: 0;                /* collapsed */
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  /* Drawer open state */
+  .mobileMenu.open {
+    max-height: 400px;            /* slides open */
+    padding: 0.75rem 0 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .mobileMenu a {
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    color: var(--text-mid);
+    padding: 0.75rem 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+
+  .mobileMenu a:hover {
+    color: var(--accent);
+  }
+
+  .mobileBtns {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .mobileBtns button {
+    font-family: var(--font-body);
+    border-radius: 0.35rem;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mobileBtns .login {
+    color: var(--accent);
+    background: white;
+    border: 1px solid var(--accent);
+  }
+
+  .mobileBtns .login:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .mobileBtns .register {
+    border: none;
+    color: white;
+    background: var(--accent);
+  }
+
+  .mobileBtns .register:hover {
+    background: var(--accent-hover);
+  }
+}
+
+/* ─────────────────────────────────────────
+   SMALL PHONES — 480px and below
+───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+}
